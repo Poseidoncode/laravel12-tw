@@ -25,6 +25,13 @@ interface SearchButtonProps {
     variant?: 'default' | 'icon'
 }
 
+// Pagefind already HTML-escapes excerpt text and only adds <mark> highlights.
+// As defense in depth, neutralize any other tag before rendering with
+// dangerouslySetInnerHTML (existing entities are left untouched).
+function sanitizeExcerpt(html: string): string {
+    return html.replace(/<(?!\/?mark>)/g, '&lt;')
+}
+
 // Custom hook for Pagefind search functionality
 function usePagefind() {
     const pagefindRef = useRef<{ search: (query: string) => Promise<{ results: PagefindResult[] }> } | null>(null)
@@ -83,7 +90,7 @@ function usePagefind() {
                 return {
                     url: data.url,
                     title: data.meta?.title || 'Untitled',
-                    excerpt: data.excerpt,
+                    excerpt: sanitizeExcerpt(data.excerpt),
                 }
             })
         )

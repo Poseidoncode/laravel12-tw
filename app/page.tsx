@@ -48,7 +48,7 @@ export default function Home() {
               開始閱讀
             </Button>
           </Link>
-          <Link href="https://laravel.com" target="_blank">
+          <Link href="https://laravel.com" target="_blank" rel="noopener noreferrer">
             <Button
               variant="secondary"
               className="text-base px-4 cursor-pointer sm:text-lg sm:px-8"
@@ -56,7 +56,7 @@ export default function Home() {
               官方網站
             </Button>
           </Link>
-          <Link href="https://deepwiki.com/laravel/laravel" target="_blank">
+          <Link href="https://deepwiki.com/laravel/laravel" target="_blank" rel="noopener noreferrer">
             <Button
               variant="outline"
               className="text-base px-6 cursor-pointer sm:text-lg sm:px-8"
